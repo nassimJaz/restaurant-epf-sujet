@@ -1,10 +1,60 @@
-# Restaurant EPF — Système de gestion de restaurant
+# Restaurant EPF — Système de Gestion
 
-**École EPF — Informatique et Génie Logiciel**
+Application de gestion d'un restaurant : commandes clients, commandes fournisseurs et gestion du stock.
 
-## Lancement
+- **Backend** : Java 21 · Spring 6 · JDBC · H2 in-memory · Tomcat embarqué
+- **Frontend** : Angular 21 · Vite
 
-### Backend (Spring + Tomcat embarqué)
+---
+
+## Sommaire
+
+1. [Prérequis](#prérequis)
+2. [Lancement avec Docker](#lancement-avec-docker)
+3. [Lancement manuel](#lancement-manuel)
+
+---
+
+## Prérequis
+
+### Pour Docker
+
+- [Docker](https://docs.docker.com/get-docker/) ≥ 24
+- [Docker Compose](https://docs.docker.com/compose/) ≥ 2
+
+### Pour le lancement manuel
+
+- [Java 21](https://adoptium.net/)
+- [Maven](https://maven.apache.org/download.cgi) ≥ 3.9
+- [Node.js](https://nodejs.org/) ≥ 22 et npm ≥ 11
+
+---
+
+## Lancement avec Docker
+
+La façon la plus simple : un seul `docker compose up` démarre le backend et le frontend ensemble.
+
+```bash
+docker compose up -d
+```
+
+| Service  | URL                           |
+|----------|-------------------------------|
+| Frontend | http://localhost:4200         |
+| Backend  | http://localhost:8080         |
+| Swagger  | http://localhost:8080/swagger |
+
+Pour arrêter et supprimer les conteneurs :
+
+```bash
+docker compose down
+```
+
+---
+
+## Lancement manuel
+
+### Backend
 
 ```bash
 # Compiler et tester
@@ -18,29 +68,13 @@ java -jar target/restaurant-epf-1.0-SNAPSHOT.jar
 ```
 
 Le serveur démarre sur **http://localhost:8080**.
-L'interface Swagger est accessible sur **http://localhost:8080/swagger**.
+La base H2 est initialisée automatiquement (`schema.sql` + `data.sql`).  
+La documentation API Swagger est accessible sur **http://localhost:8080/swagger**.
 
-### Frontend (Angular 21)
 
-Prérequis : Node.js ≥ 18 et npm installés.
+### Frontend
 
-#### Installer Node.js et npm
-
-**Windows** — télécharger et exécuter l'installeur `.msi` depuis [nodejs.org](https://nodejs.org) (npm est inclus). Vérifier l'installation :
-```cmd
-node -v
-npm -v
-```
-
-**macOS** — via Homebrew (recommandé) :
-```bash
-brew install node
-```
-Ou télécharger l'installeur `.pkg` depuis [nodejs.org](https://nodejs.org). Vérifier :
-```bash
-node -v
-npm -v
-```
+> Le backend doit être démarré avant de lancer le frontend.
 
 ```bash
 cd frontend
@@ -48,16 +82,13 @@ cd frontend
 # Installer les dépendances (première fois uniquement)
 npm install
 
-# Lancer le serveur de développement
+# Lancer le serveur de développement (port 4200)
 npm start
 ```
 
-L'application Angular est accessible sur **http://localhost:4200**.
-Elle se connecte automatiquement au backend sur `http://localhost:8080`.
+Le frontend démarre sur **http://localhost:4200** et se connecte automatiquement au backend sur `http://localhost:8080`.
 
-> Le backend doit être démarré avant d'utiliser le frontend.
-
-#### Autres commandes frontend
+Autres commandes :
 
 ```bash
 npm run build   # Build de production (génère frontend/dist/)
